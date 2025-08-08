@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Object Detection</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI图像识别</h1>
+            <p>上传图片分析识别物体分类和数量，提供详细描述</p>
+            <button id="helpBtn" class="help-btn">使用说明</button>
+        </div>
+        
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <div class="upload-icon">📸</div>
+                <p>点击或拖拽上传图片</p>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </div>
+        </div>
+        
+        <div class="preview-area" id="previewArea" style="display: none;">
+            <img id="previewImage" alt="Preview">
+            <button id="analyzeBtn" class="analyze-btn">开始识别</button>
+        </div>
+        
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>正在识别中...</p>
+        </div>
+        
+        <div class="results" id="results" style="display: none;">
+            <h3>识别结果</h3>
+            <div id="resultContent"></div>
+            <button id="newAnalysis" class="new-btn">重新识别</button>
+        </div>
+    </div>
+    
+    <!-- 帮助信息模态框 -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>插件使用说明</h2>
+            <div class="help-content">
+                <h3>功能介绍</h3>
+                <p>本插件可以帮助您识别图片中的物体并提供详细描述。特别增强了对常见动植物、花鸟虫鱼等物体的识别能力，可提供学名、习性、分布区域等详细信息。</p>
+                
+                <h3>使用方法</h3>
+                <ol>
+                    <li>在插件页面点击或拖拽上传图片</li>
+                    <li>点击"开始识别"按钮</li>
+                    <li>等待识别完成后查看结果</li>
+                    <li>可点击"重新识别"上传新图片</li>
+                </ol>
+                
+                <h3>网页图片识别</h3>
+                <p>在任意网页中，将鼠标悬停在图片上，点击即可识别图片内容。</p>
+                
+                <h3>结果说明</h3>
+                <ul>
+                    <li>图片描述：包含场景、物体位置关系、颜色等信息</li>
+                    <li>识别到的物体：列出图片中的物体及其数量</li>
+                    <li>动植物详细信息：对于识别到的动植物，将显示其学名、体表特征、习性和分布区域等专业信息</li>
+                    <li>AI图片检测：显示图片是否为AI生成及检测率（百分比）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "AI Image Object Detection"
+  },
+  "extensionDescription": {
+    "message": "Detect and count objects in images using AI"
+  }
+}
